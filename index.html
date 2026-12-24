@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20120122.xyz · 项目入口</title>
+<meta name="description" content="一个域名，两处去处：已经每天更新的「一球不落」，以及正在建设中的 Fuel。">
+<link rel="canonical" href="https://20120122.xyz/">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="20120122.xyz">
+<meta property="og:title" content="20120122.xyz · 项目入口">
+<meta property="og:description" content="一个域名，两处去处：已经每天更新的「一球不落」，以及正在建设中的 Fuel。">
+<meta property="og:url" content="https://20120122.xyz/">
+<meta property="og:image" content="https://20120122.xyz/assets/apple-touch-icon.png">
+<style>
+:root {
+  --paper: #faf9f7;
+  --sheet: #ffffff;
+  --ink: #23212a;
+  --ink-soft: #5f5965;
+  --ink-faint: #6f6a74;
+  --line: #e7dfd5;
+  --line-soft: #f1ebe3;
+  --brand: #d9925a;
+  --brand-ink: #8e5f36;
+  --brand-accent: #cb742f;
+  --report: #b03c0c;
+  --english: #315d92;
+  --ncaa: #1c6352;
+  --serif: Georgia, "Times New Roman", "Songti SC", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper);
+  background-image: radial-gradient(900px 420px at 50% -140px, #fbf0e2 0%, rgba(251, 240, 226, 0) 70%);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: #f3ddc8; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+.wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 22px; }
+
+/* 顶栏 */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+.top-id { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 15px; letter-spacing: .06em; color: var(--ink-soft); }
+.top-id img { width: 26px; height: 26px; border-radius: 50%; }
+.top-mail { font-size: 13px; color: var(--ink-faint); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.top-mail:hover { color: var(--brand-ink); border-color: var(--brand); }
+
+/* 头部文案 */
+.main { flex: 1; }
+.hero { padding: 36px 0 28px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 12.5px; font-weight: 600; letter-spacing: .16em; color: var(--brand-ink); }
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); }
+h1 { margin: 0; font-size: clamp(33px, 6.6vw, 54px); font-weight: 700; line-height: 1.16; letter-spacing: -.015em; }
+h1 .accent { color: var(--brand-accent); }
+.lede { margin: 16px 0 0; max-width: 30em; font-size: clamp(15px, 2.2vw, 16.5px); color: var(--ink-soft); }
+
+/* 两张卡 */
+.cards { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 8px 0 48px; }
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 300px;
+  padding: 24px 24px 22px;
+  border-radius: 18px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+}
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: 99px;
+  font-size: 12px; font-weight: 600; letter-spacing: .04em; line-height: 1.6;
+}
+.pill.live { color: #8e5f36; background: #f9eddf; }
+.pill.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); }
+.pill.soon { color: #6f6a74; background: #f0ede8; }
+.pill.soon::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid #9a949c; }
+
+/* 已上线卡：整张可点 */
+.card.live { box-shadow: 0 1px 0 rgba(35, 33, 42, .03); transition: transform .28s var(--ease), box-shadow .28s var(--ease), border-color .28s var(--ease); }
+.card.live:hover { transform: translateY(-3px); border-color: #e4c5a6; box-shadow: 0 24px 48px -28px rgba(142, 95, 54, .5); }
+.card.live:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 3px; }
+.card-arrow {
+  flex: none; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); color: var(--ink-soft); font-size: 15px; line-height: 1;
+  transition: background .25s, color .25s, border-color .25s, transform .25s;
+}
+.card.live:hover .card-arrow { background: var(--brand-ink); border-color: var(--brand-ink); color: #fff; transform: translate(2px, -2px); }
+.card-body { display: flex; flex-direction: column; gap: 14px; }
+.wordmark { width: auto; height: 46px; }
+.card-desc { margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--ink-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .02em; line-height: 1.7; }
+.chip.report { color: var(--report); background: #fbeee6; }
+.chip.english { color: var(--english); background: #eaf1f9; }
+.chip.ncaa { color: var(--ncaa); background: #e8f3ef; }
+.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+.domain { font-family: var(--serif); font-size: 13.5px; letter-spacing: .02em; color: var(--ink-faint); transition: color .25s; }
+.card.live:hover .domain { color: var(--brand-ink); }
+.go { flex: none; font-size: 13.5px; font-weight: 600; color: var(--brand-ink); }
+
+/* 建设中卡：虚线、无链接 */
+.card.soon { border-style: dashed; border-color: #d8d1c7; background: #fbfaf8; gap: 22px; }
+.fuel-mark { display: flex; align-items: baseline; font-family: var(--serif); font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; color: #4c4753; }
+.fuel-mark i { display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-radius: 50%; background: var(--brand-accent); transform: translateY(-4px); }
+.card.soon .card-desc { color: var(--ink-faint); }
+.card.soon .card-foot { gap: 12px; }
+.progress { position: relative; flex: 1; height: 6px; border-radius: 99px; background: #ece7df; overflow: hidden; }
+.progress::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 42%; border-radius: 99px;
+  background: repeating-linear-gradient(-45deg, #d9925a 0 5px, #e9be9a 5px 10px);
+}
+.soon-note { flex: none; font-size: 12.5px; color: var(--ink-faint); }
+
+/* 页脚 */
+footer { border-top: 1px solid var(--line-soft); padding: 18px 0 26px; }
+.foot-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; font-size: 12.5px; color: var(--ink-faint); }
+.foot-in a { border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.foot-in a:hover { color: var(--brand-ink); border-color: var(--brand); }
+
+@media (min-width: 720px) {
+  .cards { grid-template-columns: 1.06fr .94fr; gap: 18px; }
+  .hero { padding: 46px 0 32px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top, .hero, .cards, footer { animation: rise .6s var(--ease) both; }
+  .hero { animation-delay: .05s; }
+  .cards { animation-delay: .12s; }
+  footer { animation-delay: .18s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .progress::after { animation: slide 2.4s linear infinite; }
+  @keyframes slide { from { transform: translateX(-110%); } to { transform: translateX(280%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="top-id" href="/" aria-label="20120122.xyz 首页">
+      <img src="assets/favicon.png" width="26" height="26" alt="">
+      <span>20120122.xyz</span>
+    </a>
+    <a class="top-mail" href="mailto:rizzot@163.com">rizzot@163.com</a>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <p class="eyebrow">项目入口</p>
+      <h1>两个项目，<br><span class="accent">一处入口。</span></h1>
+      <p class="lede">一个已经每天在更新，一个还在施工。想看的，点进去就行。</p>
+    </section>
+
+    <section class="cards" aria-label="项目列表">
+      <a class="card live" href="https://nba.20120122.xyz/" aria-label="进入一球不落（nba.20120122.xyz）">
+        <div class="card-top">
+          <span class="pill live">已上线</span>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="card-body">
+          <img class="wordmark" src="assets/wordmark.png" width="357" height="132" alt="一球不落">
+          <p class="card-desc">NBA 数据战报、每日篮球英语、中国球员留洋追踪。每天自动更新，一天不落。</p>
+          <div class="chips" aria-hidden="true">
+            <span class="chip report">战报</span>
+            <span class="chip english">英语</span>
+            <span class="chip ncaa">留洋</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="domain">nba.20120122.xyz</span>
+          <span class="go">进入网站 →</span>
+        </div>
+      </a>
+
+      <div class="card soon" role="group" aria-label="Fuel，建设中，暂未开放">
+        <div class="card-top">
+          <span class="pill soon">建设中</span>
+        </div>
+        <div class="card-body">
+          <div class="fuel-mark">Fuel<i aria-hidden="true"></i></div>
+          <p class="card-desc">另一个项目，图纸已经摊开，正在施工。下载页做好之后，入口会补在这里。</p>
+        </div>
+        <div class="card-foot">
+          <div class="progress" aria-hidden="true"></div>
+          <span class="soon-note">暂未开放</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-in">
+      <span>© 2026 20120122.xyz</span>
+      <span>联系：<a href="mailto:rizzot@163.com">rizzot@163.com</a></span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
