@@ -76,18 +76,13 @@ img { display: block; max-width: 100%; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
 .mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 15px; letter-spacing: .05em; color: var(--ink-soft); }
 .mark img { width: 26px; height: 26px; border-radius: 50%; }
-.mail { font-size: 13px; color: var(--ink-faint); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-.mail:hover { color: var(--brand-ink); border-color: var(--brand); }
 
 .main { flex: 1; }
 
 /* 头部文案 */
 .hero { padding: clamp(44px, 9vh, 92px) 0 clamp(36px, 6vh, 60px); }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: .2em; color: var(--brand-ink); }
-.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); }
-h1 { margin: 20px 0 0; font-size: clamp(42px, 9vw, 80px); font-weight: 700; line-height: 1.06; letter-spacing: -.028em; }
+h1 { margin: 0; font-size: clamp(42px, 9vw, 80px); font-weight: 700; line-height: 1.06; letter-spacing: -.028em; }
 h1 span { color: var(--brand-accent); }
-.lede { margin: 22px 0 0; max-width: 31em; font-size: clamp(15px, 1.6vw, 17px); line-height: 1.85; color: var(--ink-soft); }
 
 /* 目录式项目列表：细线分隔，不用卡片 */
 .index { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -193,14 +188,11 @@ h1 span { color: var(--brand-accent); }
       <img src="assets/favicon.png" width="26" height="26" alt="">
       <span>20120122.xyz</span>
     </a>
-    <a class="mail" href="mailto:rizzot@163.com">rizzot@163.com</a>
   </header>
 
   <main class="main">
     <section class="hero">
-      <p class="eyebrow">项目入口</p>
       <h1>Rizzot的<span>小玩意</span></h1>
-      <p class="lede">一个已经每天在更新，一个还在施工。想看的，点进去就行。</p>
     </section>
 
     <section class="index" aria-label="项目列表">
@@ -232,7 +224,6 @@ h1 span { color: var(--brand-accent); }
 
   <footer class="foot">
     <span>© 2026 20120122.xyz</span>
-    <span>联系：<a href="mailto:rizzot@163.com">rizzot@163.com</a></span>
   </footer>
 </div>
 </body>
