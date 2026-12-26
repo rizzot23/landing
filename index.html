@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rizzot的小玩意 · 20120122.xyz</title>
-<meta name="description" content="一个域名，两处去处：已经每天更新的「一球不落」，以及正在建设中的「加油计」。">
+<meta name="description" content="一个域名，两处去处：每天更新的「一球不落」，以及加油记账微信小程序「加油计」。">
 <link rel="canonical" href="https://20120122.xyz/">
 <meta name="theme-color" content="#faf9f7">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="20120122.xyz">
 <meta property="og:title" content="Rizzot的小玩意 · 20120122.xyz">
-<meta property="og:description" content="一个域名，两处去处：已经每天更新的「一球不落」，以及正在建设中的「加油计」。">
+<meta property="og:description" content="一个域名，两处去处：每天更新的「一球不落」，以及加油记账微信小程序「加油计」。">
 <meta property="og:url" content="https://20120122.xyz/">
 <meta property="og:image" content="https://20120122.xyz/assets/apple-touch-icon.png">
 <style>
@@ -139,20 +139,18 @@ h1 span { color: var(--brand-accent); }
 .row.live:hover .host { color: var(--brand-ink); }
 .row.live:hover .desc { color: var(--ink); }
 
-/* 建设中行：不可点、无链接 */
-.row.soon .title {
+/* 文字标题行（加油计）：圆图标 + 标题，与 01 的字标视觉体量对齐 */
+.title {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  gap: 11px;
   font-size: 30px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -.02em;
-  color: #4c4753;
+  color: var(--ink);
 }
-.row.soon .title i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--brand-accent); transform: translateY(-14px); }
-.row.soon .desc { color: var(--ink-faint); }
-.row.soon .side { padding-top: 8px; }
+.fuel-mark { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(35, 33, 42, .08); }
 
 /* 页脚 */
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 26px 0 34px; font-size: 12.5px; color: var(--ink-faint); }
@@ -164,7 +162,8 @@ h1 span { color: var(--brand-accent); }
   .row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; padding: 22px 0; }
   .num { display: none; }
   .wordmark { height: 32px; }
-  .row.soon .title { font-size: 26px; }
+  .title { font-size: 26px; gap: 9px; }
+  .fuel-mark { width: 34px; height: 34px; }
   .side { flex-direction: column; align-items: flex-end; gap: 10px; padding-top: 0; }
   .arrow { width: 36px; height: 36px; }
 }
@@ -209,16 +208,18 @@ h1 span { color: var(--brand-accent); }
         </span>
       </a>
 
-      <div class="row soon" role="group" aria-label="加油计，建设中，暂未开放">
+      <a class="row live" href="https://20120122.xyz/fuel/" aria-label="进入加油计，加油记账微信小程序">
         <span class="num" aria-hidden="true">02</span>
         <span class="row-main">
-          <span class="title">加油计<i aria-hidden="true"></i></span>
-          <span class="desc">另一个项目，图纸已经摊开，正在施工。下载页做好之后，入口会补在这里。</span>
+          <span class="title"><img class="fuel-mark" src="assets/fuel-mark.png" width="40" height="40" alt="">加油计</span>
+          <span class="desc">给还在用油车的老铁 · 加油记账小程序</span>
+          <span class="host">20120122.xyz/fuel</span>
         </span>
         <span class="side">
-          <span class="tag soon">建设中</span>
+          <span class="tag live">微信小程序</span>
+          <span class="arrow" aria-hidden="true">↗</span>
         </span>
-      </div>
+      </a>
     </section>
   </main>
 
