@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://20120122.xyz/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://20120122.xyz/fuel/</loc>
@@ -11,5 +11,9 @@
   <url>
     <loc>https://20120122.xyz/loopsong/</loc>
     <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://20120122.xyz/meowtage/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>
