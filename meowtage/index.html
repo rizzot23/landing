@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>喵电量 Meowtage · 把 TA 的一辈子，看成一块电量</title>
-<meta name="description" content="喵电量 Meowtage 是一个把家人和猫狗的一辈子换算成一块电量的微信小程序：满格是出生，归零是终点，中间每一格就是此刻。纯本地记录、不用登录；正式版尚未上线。">
+<title>喵电量 Meowtage · 把 TA 的一辈子，看成一块电池</title>
+<meta name="description" content="喵电量 Meowtage 是一个把人和猫狗的一辈子换算成一块电池的微信小程序：满格是出生，归零是终点，中间每一格就是此刻。纯本地记录、不用登录；正式版尚未上线。">
 <link rel="canonical" href="https://20120122.xyz/meowtage/">
 <meta name="theme-color" content="#E6ECE7">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="喵电量 Meowtage">
-<meta property="og:title" content="喵电量 Meowtage · 把 TA 的一辈子，看成一块电量">
-<meta property="og:description" content="选一只猫、一只狗，或一位家人，填上出生年月，就得到一块只属于 TA 的电池。纯本地、不用登录、不联网。">
+<meta property="og:title" content="喵电量 Meowtage · 把 TA 的一辈子，看成一块电池">
+<meta property="og:description" content="选一只猫、一只狗，或任意一位成员，填上出生年月，就得到一块只属于 TA 的电池。纯本地、不用登录、不联网。">
 <meta property="og:url" content="https://20120122.xyz/meowtage/">
 <meta property="og:image" content="https://20120122.xyz/meowtage/assets/og.png">
 <meta property="og:image:width" content="800">
@@ -106,7 +106,6 @@ section { scroll-margin-top: 20px; }
 
 /* ---------- 手机样机 ---------- */
 .stage { position: relative; display: flex; justify-content: center; align-items: center; padding: 18px 0 24px; }
-.ring { position: absolute; width: 112%; max-width: 500px; height: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 .phone { position: relative; width: 292px; padding: 9px; border-radius: 48px; background: linear-gradient(160deg, #2B453C, #16241F 72%); box-shadow: 0 42px 70px -34px rgba(22, 36, 31, .62), 0 0 0 1px rgba(27, 48, 42, .25); }
 .screen { border-radius: 40px; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; }
 .ph-status { display: flex; align-items: center; justify-content: space-between; padding: 12px 22px 4px; font-size: 11.5px; font-weight: 700; color: var(--ink); }
@@ -121,36 +120,24 @@ section { scroll-margin-top: 20px; }
 .ph-av em { font-style: normal; font-size: 10px; color: var(--ink-3); }
 .ph-av.on em { color: var(--ink); font-weight: 700; }
 
-.ph-gauge { position: relative; width: 154px; height: 154px; margin: 2px auto 0; }
-.ph-gauge svg { width: 100%; height: 100%; display: block; transform: rotate(-90deg); }
-.ph-gauge .gt { fill: none; stroke: #E4D5BE; stroke-width: 9; stroke-linecap: round; opacity: .7; }
-.ph-gauge .gp { fill: none; stroke: #5C8F4E; stroke-width: 9; stroke-linecap: round; }
-.pg-c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.pg-eyebrow { font-size: 8px; letter-spacing: .28em; color: var(--ink-3); }
-.pg-pct { font-family: var(--serif); font-size: 38px; font-weight: 700; line-height: 1.06; letter-spacing: -.02em; color: #5C8F4E; font-variant-numeric: tabular-nums; }
-.pg-pct small { font-family: var(--sans); font-size: 14px; font-weight: 600; margin-left: 1px; }
-.pg-yr { font-family: var(--serif); font-size: 12px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.pg-st { margin-top: 2px; font-size: 8.5px; color: var(--ink-3); white-space: nowrap; }
-
-.ph-legend { display: flex; justify-content: center; gap: 14px; font-size: 10px; color: var(--ink-2); }
+.ph-legend { display: flex; justify-content: center; gap: 14px; font-size: 10.5px; color: var(--ink-2); }
 .ph-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .ph-legend i { width: 7px; height: 7px; border-radius: 50%; }
 .dot-now { background: #5C8F4E; }
 .dot-life { background: #E4D5BE; }
 .ph-legend b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 
-.ph-batt { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.pb-head { display: flex; align-items: baseline; gap: 8px; font-size: 10.5px; }
+.ph-batt { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 4px 0 2px; }
+.pb-head { display: flex; align-items: baseline; gap: 8px; font-size: 11.5px; }
 .pb-head span { font-weight: 700; color: var(--ink); }
-.pb-head em { font-style: normal; font-size: 9.5px; color: var(--ink-3); }
+.pb-head em { font-style: normal; font-size: 10px; color: var(--ink-3); }
 .pb-body { position: relative; display: flex; flex-direction: column; align-items: center; }
-.pb-cap { width: 22px; height: 6px; border-radius: 4px 4px 0 0; background: rgba(34, 48, 42, .28); }
-.pb-shell { position: relative; width: 52px; height: 92px; border-radius: 11px; background: var(--card); box-shadow: inset 0 0 0 2px rgba(34, 48, 42, .2); overflow: hidden; }
+.pb-cap { width: 32px; height: 8px; border-radius: 5px 5px 0 0; background: rgba(34, 48, 42, .3); }
+.pb-shell { position: relative; width: 82px; height: 140px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 3px rgba(34, 48, 42, .2); overflow: hidden; }
 .pb-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 69%; background: linear-gradient(180deg, #6FA75F, #5C8F4E); display: flex; align-items: center; justify-content: center; }
-.pb-fill::before { content: ""; position: absolute; left: -10%; right: -10%; top: -5px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .3); }
-.pb-pct { position: relative; font-family: var(--serif); font-size: 17px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(34, 48, 42, .35); font-variant-numeric: tabular-nums; }
+.pb-pct { position: relative; font-family: var(--serif); font-size: 27px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(34, 48, 42, .35); font-variant-numeric: tabular-nums; }
 .pb-flag { position: absolute; left: 0; right: 0; border-top: 1.5px dashed rgba(184, 129, 58, .9); }
-.pb-flag i { position: absolute; right: 4px; top: -13px; font-style: normal; font-size: 8px; line-height: 1; padding: 2px 4px; border-radius: 4px; background: #FBF3E4; color: #8A6320; box-shadow: 0 0 0 1px rgba(184, 129, 58, .35); }
+.pb-flag i { position: absolute; right: 6px; top: -15px; font-style: normal; font-size: 9.5px; line-height: 1; padding: 3px 6px; border-radius: 5px; background: #FBF3E4; color: #8A6320; box-shadow: 0 0 0 1px rgba(184, 129, 58, .35); }
 
 .ph-note { padding: 9px 11px 10px; border-radius: 12px; background: #EDF3EE; border-left: 3px solid #BF6C41; }
 .ph-note span { display: block; font-family: var(--serif); font-size: 10.5px; font-weight: 700; color: #7A4A2A; }
@@ -181,6 +168,7 @@ section { scroll-margin-top: 20px; }
 .trio-n { font-family: var(--serif); font-size: 13px; letter-spacing: .08em; color: var(--accent-deep); }
 .trio-item h3 { margin-top: 10px; font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
 .trio-item p { margin-top: 6px; font-size: 14.5px; line-height: 1.8; color: var(--ink-2); }
+.trio-item p b { color: var(--ink); font-weight: 700; }
 .note { display: flex; gap: 10px; align-items: flex-start; margin-top: 30px; padding: 14px 18px; border-radius: 14px; background: var(--accent-soft); border-left: 4px solid var(--accent); font-size: 14px; line-height: 1.8; color: #23483C; }
 .note b { font-weight: 700; color: #16342A; }
 .note code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: rgba(255, 255, 255, .66); padding: 1px 6px; border-radius: 5px; color: var(--accent-deep); }
@@ -305,8 +293,8 @@ section { scroll-margin-top: 20px; }
   <div class="hero-copy">
     <p class="kicker"><span class="kdot"></span>MEOWTAGE · 微信小程序</p>
     <h1>喵<span class="o">电量</span></h1>
-    <p class="slogan">把 TA 的一辈子，看成一块电量</p>
-    <p class="lead">选一只猫、一只狗，或一位家人，填上出生年月，就得到一块只属于 TA 的电池：满格是出生，归零是终点，中间每一格就是此刻。</p>
+    <p class="slogan">把 TA 的一辈子，看成一块电池</p>
+    <p class="lead">选一只猫、一只狗，或任意一位成员，填上出生年月，就得到一块只属于 TA 的电池：满格是出生，归零是终点，中间每一格就是此刻。</p>
     <div class="actions">
       <a class="btn btn-solid" href="#how">看看它怎么算
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -317,10 +305,6 @@ section { scroll-margin-top: 20px; }
   </div>
 
   <div class="stage" aria-hidden="true">
-    <svg class="ring" viewBox="0 0 520 520">
-      <circle cx="260" cy="260" r="236" fill="none" stroke="#1B302A" stroke-opacity=".1" stroke-width="30" pathLength="100" stroke-dasharray="93 7" transform="rotate(-62 260 260)"/>
-    </svg>
-
     <div class="phone">
       <div class="screen">
         <div class="ph-status">
@@ -335,29 +319,11 @@ section { scroll-margin-top: 20px; }
         <div class="ph-content">
           <div class="ph-rail">
             <span class="ph-av on"><i>🐱</i><em>大橘</em></span>
-            <span class="ph-av"><i>👩</i><em>妈妈</em></span>
-          </div>
-
-          <div class="ph-gauge">
-            <svg viewBox="0 0 160 160">
-              <circle class="gt" cx="80" cy="80" r="66"/>
-              <circle class="gp" cx="80" cy="80" r="66" pathLength="100" stroke-dasharray="69 31"/>
-            </svg>
-            <div class="pg-c">
-              <span class="pg-eyebrow">剩余电量</span>
-              <b class="pg-pct">69<small>%</small></b>
-              <span class="pg-yr">还剩 11 年</span>
-              <span class="pg-st">已走过 5 年 · 成猫期</span>
-            </div>
-          </div>
-
-          <div class="ph-legend">
-            <span><i class="dot-now"></i>已走过 <b>5</b> 年</span>
-            <span><i class="dot-life"></i>共 <b>16</b> 年寿命</span>
+            <span class="ph-av"><i>🧑</i><em>我</em></span>
           </div>
 
           <div class="ph-batt">
-            <div class="pb-head"><span>电量电池</span><em>满格是出生</em></div>
+            <div class="pb-head"><span>剩余电量</span><em>满格是出生</em></div>
             <div class="pb-body">
               <span class="pb-cap"></span>
               <div class="pb-shell">
@@ -365,6 +331,11 @@ section { scroll-margin-top: 20px; }
                 <span class="pb-flag" style="top:43.7%"><i>7岁</i></span>
               </div>
             </div>
+          </div>
+
+          <div class="ph-legend">
+            <span><i class="dot-now"></i>还剩 <b>11</b> 年</span>
+            <span><i class="dot-life"></i>共 <b>16</b> 年寿命</span>
           </div>
 
           <div class="ph-note">
@@ -408,24 +379,24 @@ section { scroll-margin-top: 20px; }
   <div class="wrap">
     <header class="sec-head">
       <p class="kicker">建档</p>
-      <h2>三步，得到一块电量</h2>
+      <h2>三步，得到一块电池</h2>
       <p class="sub">不用注册，不用填一堆资料。只记三样：TA 是谁、什么时候来、叫什么。</p>
     </header>
     <div class="trio-grid">
       <div class="trio-item">
         <span class="trio-n">01</span>
-        <h3>选一位</h3>
-        <p>猫、狗，或者一位家人。猫狗还能挑花色，人会跟着年纪换样子。</p>
+        <h3>选一位成员</h3>
+        <p>猫、狗，或者任意一位成员。猫狗还能挑花色，人会跟着年纪换样子。</p>
       </div>
       <div class="trio-item">
         <span class="trio-n">02</span>
         <h3>填出生年月</h3>
-        <p>只选年月就够了，记不清日子也不打紧。寿命上限随时能按实际情况改。</p>
+        <p>只选年月就够了，<b>不需要日期，不用担心隐私泄露</b>。寿命上限随时能按实际情况改。</p>
       </div>
       <div class="trio-item">
         <span class="trio-n">03</span>
         <h3>看电量</h3>
-        <p>满格是出生，归零是终点。环形仪表看着还剩多少，竖直电池看得出此刻。</p>
+        <p>满格是出生，归零是终点。一块竖直的电池，剩余多少、走到哪了，一眼看见。</p>
       </div>
     </div>
     <p class="note">
@@ -438,13 +409,13 @@ section { scroll-margin-top: 20px; }
   <div class="wrap stats-grid">
     <div>
       <p class="kicker">看电量</p>
-      <h2 style="margin-top:12px">一块电量，两种看法</h2>
-      <p class="sub">同一份剩余电量，既画成环形仪表，也竖着放成一块电池。加上一条时间轴，把「还剩多少」和「走到哪了」放在一屏里。</p>
+      <h2 style="margin-top:12px">一块电池，一眼看懂</h2>
+      <p class="sub">竖着放的一块电池，液面停在剩下的电量上，百分比和还剩几年都写在里面。加上一条时间轴，把「还剩多少」和「走到哪了」放在一屏里。</p>
       <ul class="ticks">
-        <li><b>环形仪表</b>看剩余百分比与还剩几年；<b>竖直电池</b>的液面就是电量，会像水一样轻轻起伏。</li>
+        <li><b>竖直电池</b>的液面就是剩余电量，百分比和还剩几年一眼看见。</li>
         <li><b>时间轴</b>标出里程碑：出生 → 满 20 岁 → 满 40 岁（不惑）→ 此刻 → 退休 → 满 70 岁。</li>
-        <li>电池和环上的那条横线是<b>中年线</b>：猫满 7 岁（约人 44 岁）、狗满 5 岁（约人 44 岁），几岁该多留意，一眼看见。</li>
-        <li>猫狗还能看<b>相当于人几岁</b>；家人低电量用暖茶色，不拿警示红吓人。</li>
+        <li>电池上的那条横线是<b>中年线</b>：猫满 7 岁（约人 44 岁）、狗满 5 岁（约人 44 岁），几岁该多留意，一眼看见。</li>
+        <li>猫狗还能看<b>相当于人几岁</b>；成员低电量用暖茶色，不拿警示红吓人。</li>
       </ul>
     </div>
     <div class="board" aria-label="时间轴示例">
@@ -473,6 +444,15 @@ section { scroll-margin-top: 20px; }
     <div class="tiles">
       <article class="tile">
         <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="16" rx="4.6" ry="3.9"/><circle cx="5.8" cy="11.2" r="1.9"/><circle cx="9.7" cy="7.4" r="1.9"/><circle cx="14.3" cy="7.4" r="1.9"/><circle cx="18.2" cy="11.2" r="1.9"/></svg>
+        </span>
+        <div>
+          <h3>猫狗人都能算</h3>
+          <p>人和猫狗都能建档；猫狗按 15 / 24 / +4 的分段公式折算成人年。电量卡还能发到微信好友或朋友圈。</p>
+        </div>
+      </article>
+      <article class="tile">
+        <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7 3v5.4c0 4.2-2.9 7.4-7 9.2-4.1-1.8-7-5-7-9.2V6.2z"/><path d="M8.8 12.2l2.3 2.3 4.2-4.4"/></svg>
         </span>
         <div>
@@ -496,15 +476,6 @@ section { scroll-margin-top: 20px; }
         <div>
           <h3>两种主题，看心情换</h3>
           <p>默认「晨雾青瓷」，也能切回「暖阳手账」，点一下立即生效。电量本身的颜色不跟着主题变。</p>
-        </div>
-      </article>
-      <article class="tile">
-        <span class="ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M8.2 8V6.2a2 2 0 0 1 2-2h3.6a2 2 0 0 1 2 2V8"/><path d="M12 11.6l1.1 2.3 2.5.3-1.8 1.7.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.7 2.5-.3z"/></svg>
-        </span>
-        <div>
-          <h3>猫狗也能算</h3>
-          <p>猫狗按 15 / 24 / +4 的分段公式折算成人年；电量卡还能发到微信好友或朋友圈。</p>
         </div>
       </article>
     </div>
